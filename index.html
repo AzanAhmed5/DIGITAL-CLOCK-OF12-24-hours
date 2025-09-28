@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock of 24/12 Hours</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"  >
+</head>
+<body>
+    <div class="digital-clock">
+        <!-- <i class="fa-solid fa-ellipsis-vertical " id="btn"></i> -->
+        
+        <div class="time">
+            <span class="hours">00</span>
+            <span class="dots">:</span>
+                <span class="minutes">00</span>
+<div class="right-side">
+    <span class="period">AM/PM</span>
+    <span class="seconds">00</span>
+</div> 
+</div>
+</div>
+<div class="toggle">
+
+    <ul class="dot-menu">
+        <li class="menu-item">
+            <span class="clock-format-text"> <b> 24-Hours Format </b> </span>
+            <div class="format-switch-btn" data-format="12"></div>
+        </li>
+    </ul>
+</div>
+    <script  >
+  const formatSwitchBtn =document.querySelector(".format-switch-btn");
+
+formatSwitchBtn.addEventListener("click",( )=>{
+
+    formatSwitchBtn.classList.toggle("active");
+
+    var formatValue =formatSwitchBtn.getAttribute("data-format")
+
+    if(formatValue ==="12"){
+        formatSwitchBtn.setAttribute("data-format","24")
+    }
+    else{
+        formatSwitchBtn.setAttribute("data-format","12")
+    }
+})
+
+
+
+    function clock(){
+    var today= new Date();
+
+
+     var hours = today.getHours();
+    var minutes = today.getMinutes();
+    var seconds = today.getSeconds();
+    let period = "AM";
+
+    // if (hours<=12){
+    //     period = "AM"
+    // }
+
+    if (hours >= 12){
+        period = "PM"
+    }
+    var formatValue =formatSwitchBtn.getAttribute("data-format")
+
+   if(formatValue === "12"){
+       hours = hours >12 ? hours % 12 : hours;
+
+   }
+
+    // set the 12 hours clock format
+
+    if( hours < 10 ) {
+            hours = "0" + hours;
+        }
+         if( minutes < 10 ) {
+            minutes = "0" + minutes;
+        } if( seconds < 10 ) {
+            seconds = "0" + seconds;
+        }
+    
+    
+    document.querySelector(".hours").innerHTML = hours;
+    document.querySelector(".minutes").innerHTML = minutes;
+    document.querySelector(".seconds").innerHTML = seconds;
+    document.querySelector(".period").innerHTML = period;
+
+
+}
+var updateClock =setInterval(clock, 1000);
+</script>
+</body>
+
+</html>
